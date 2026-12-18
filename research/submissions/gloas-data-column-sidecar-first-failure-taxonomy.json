@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact first-failure taxonomy for Gloas PeerDAS data-column sidecar gossip validation (validateGloasDataColumnSidecar)",
+  "claim": "Over pinned ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, theorem Contribution.validateGloasDataColumnSidecar_firstFailure_exact gives the exact first-failure taxonomy of Gloas PeerDAS data-column sidecar gossip validation, with no bundle-defined name in its statement and no dependencies. From Gloas (EIP-7732) a column sidecar names its block by root and is checked against the blob commitments of the builder bid of that block. Once the subnet, clock, block lookup, held-state lookup and KZG-proof subcalls are computed, each of the nine outcomes holds if and only if every earlier check passes and its own check is the first to fail, in order: ignore a second valid sidecar for the same block root and column, reject a sidecar on the wrong subnet for its column, ignore a sidecar from a future slot, ignore a sidecar whose block has not been seen, reject a sidecar whose block failed validation, reject a sidecar whose slot does not match the slot of its block, reject a sidecar whose shape does not match the bid commitments of its block, reject a sidecar whose KZG proofs do not verify against those commitments, and accept exactly when no earlier check fires. Two companion theorems pin the error passthrough of the subnet and future-slot clock subcalls: a subnet error is returned as the corresponding fork-choice error and a clock error unchanged, once the earlier checks pass, never converted into an ignore or a reject.",
+  "novelty": "Anti-duplicate search on 2026-12-14: all 1501 track pull request titles (open and closed, base research) contain no validateGloasDataColumnSidecar or GloasDataColumnSidecar; bodies of the 637 open pull requests contain neither name nor the seen key or its ignore reason, and the same-family open pull requests #1223/#1258 (PeerDAS sidecar shape and block-binding fork taxonomy of verifyDataColumnSidecar and isDataColumnSidecarOfBlock) and #1539 (blob sidecar and column classification) characterize the shape check, not the gossip outcome chain. Credited records on the research branch (1008 submission and artifact files) contain no validateGloasDataColumnSidecar; the credited peerdas-sidecar-validation-fork-taxonomy record is the same shape and block-binding law as #1223/#1258. In the pinned EthLib Proofs tree, Proofs/Gossip/Sidecar.lean has only the seen/record lemmas and eq, eq_accept and shape characterizations that all assume the block is known and its state held, and Proofs/Gossip/CrossSeed.lean only the seen outcome after import; no exact per-reason taxonomy covering the unseen-block and failed-block outcomes, and no error-passthrough law, was found.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Gossip/Sidecar.lean validateGloasDataColumnSidecar",
+      "relationship": "Defines the Gloas PeerDAS data-column sidecar gossip validation chain. The present result is the exact first-failure taxonomy of its nine outcomes plus subcall-error passthrough over that definition."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Proofs/Gossip/Sidecar.lean validateGloasDataColumnSidecar_eq_accept",
+      "relationship": "Characterizes acceptance only once the block is known and its state held. It does not characterize the unseen-block or failed-block outcomes, each reason separately, the check order, or error passthrough, all of which are proved here."
+    },
+    {
+      "reference": "pq-evm-blueprints credited record peerdas-sidecar-validation-fork-taxonomy (open #1223/#1258)",
+      "relationship": "Exact fork taxonomy of the verifyDataColumnSidecar shape check and isDataColumnSidecarOfBlock block binding. It does not characterize the gossip validation outcomes of validateGloasDataColumnSidecar."
+    }
+  ],
+  "research_direction": "Gloas (EIP-7732) PeerDAS data-column sidecar gossip validation formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/Sidecar.lean",
+        "title": "EthLib Gloas data-column sidecar gossip validation",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines validateGloasDataColumnSidecar and its check chain at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-14 across 1501 track pull request titles (no hit), 637 open pull request bodies (no hit; same-family #1223/#1258/#1539 are the shape check, a different law), credited research records (no occurrence of the function; credited shape taxonomy disclosed), and the pinned EthLib Proofs tree (only seen/record/eq/eq_accept/shape under known-block and held-state assumptions, plus importBuilt seen): no exact first-failure taxonomy or error-passthrough law for validateGloasDataColumnSidecar was found. Note: the originally proposed FOCIL target validateInclusionList does not exist at the pinned EthLib revision, so this Gloas PeerDAS gossip entry was built instead."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gloas-data-column-sidecar-first-failure-taxonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gloas-data-column-sidecar-first-failure-taxonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact first-failure taxonomy and subcall-error passthrough for EthLib validateGloasDataColumnSidecar over the pinned definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "The taxonomy is stated once the subcall results (subnet of the column, future-slot clock, block and held-state lookups, KZG proof validity) are computed, in the style of the library's own eq_accept lemma; it does not prove those subcalls correct against the EIP-7732 specification, nor how accepted sidecars feed data-availability sampling downstream."
+}
