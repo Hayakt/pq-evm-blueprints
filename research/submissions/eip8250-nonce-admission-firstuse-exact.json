@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact EIP-8250 keyed-nonce admission trichotomy and first-use count laws (checkSequence/countFirstUses)",
+  "claim": "Over pinned ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, theorem Contribution.eip8250_nonce_admission_and_firstUse_count_exact gives the exact EIP-8250 keyed-nonce admission and first-use accounting laws for EthLib frame transactions, with no bundle-defined name in its statement and no dependencies. Admission is an exact trichotomy: checkSequence current seq returns .ok () if and only if current = seq, .error (.tooLow current seq) if and only if seq < current, and .error (.tooHigh current seq) if and only if current < seq, so every rejection names its exact direction and no outcome is reachable by two routes. The first-use count that consumption creates (and state gas prices) is characterized for every state and transaction, validated or not: countFirstUses state tx is at most tx.nonceKeys.length; it is 0 if and only if every selected key already holds a nonzero sequence for the sender; it equals tx.nonceKeys.length if and only if every selected key is still unused (sequence 0); and it adds over concatenated key lists with multiplicity, countFirstUses over keys1 ++ keys2 equals the sum over keys1 and keys2.",
+  "novelty": "Anti-duplicate search 2026-12-13: track pull request titles and bodies have zero hits for countFirstUses/checkSequence/keyUsed/firstUses as an exact admission-trichotomy or unvalidated first-use-count law; same-family credited/open work proves different laws (consumption isolation, successor admission). The credited eip8250-keyed-nonces-spec bundle characterizes countFirstUses only on validated keyed transactions (full length for the single-use or zero sequence, else 0) plus the length bound, and uses checkSequence acceptance internally; it states no tooLow/tooHigh exact characterization, no unvalidated zero/full-count if-and-only-if in terms of the selected keys' current sequences, and no additivity over concatenated key lists. The pinned EthLib Proofs tree for KeyedNonces contains only foldlM/check-consume lemmas, none of these exact laws. This bundle pins the admission error direction and the first-use count for arbitrary (including invalid or partially used) key selections, which the validated-only characterization cannot recover.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Execution/FrameTransactions/KeyedNonces.lean checkSequence/countFirstUses/currentNonceSeq",
+      "relationship": "Defines the EIP-8250 keyed-nonce admission check and first-use count at the pinned revision. The present result is their exact trichotomy and count characterization."
+    },
+    {
+      "reference": "pq-evm-blueprints research/submissions/eip8250-keyed-nonces-spec.json (credited)",
+      "relationship": "Characterizes checkNonceSet, validated countFirstUses, consumption isolation and replay prevention. It does not state the tooLow/tooHigh iff laws, the unvalidated zero/full count iff laws, or append additivity proved here."
+    }
+  ],
+  "research_direction": "EIP-8141/EIP-8250 Hegota frame-transaction keyed-nonce admission and state-gas first-use accounting formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Execution/FrameTransactions/KeyedNonces.lean",
+        "title": "EthLib EIP-8250 keyed nonces",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines checkSequence, countFirstUses and currentNonceSeq at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-13 across track pull request titles and same-family bodies (zero hits for countFirstUses/checkSequence/keyUsed/firstUses exact laws), credited research records (eip8250-keyed-nonces-spec covers validated count only; eip8250-validate-nonce-keys-exact covers static key-list validity, a different function), and the pinned EthLib Proofs tree (KeyedNonces proofs are foldlM/check-consume lemmas only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/eip8250-nonce-admission-firstuse-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/eip8250-nonce-admission-firstuse-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact checkSequence admission trichotomy and countFirstUses first-use count laws over the pinned EthLib definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "The laws characterize checkSequence and countFirstUses as defined in EthLib; they do not prove checkNonceSet/consumeNonceSet end-to-end (covered by the credited keyed-nonces spec), nor the state-gas price charged per first use downstream."
+}
