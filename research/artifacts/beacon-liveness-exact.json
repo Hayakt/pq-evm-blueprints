@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Consensus.BeaconApi.Liveness"
+  ],
+  "source": "namespace Contribution\n\nopen EthLib.Consensus EthLib.Consensus.BeaconApi\n\n/-- Exact law of the Beacon API validator-liveness answer: an entry is in\nthe answer exactly when its index was requested, and its live flag is\nexactly whether the observed pairs contain the epoch and its index. -/\ntheorem liveness_exact (observed : List (Epoch × ValidatorIndex)) (epoch : Epoch)\n    (indices : List ValidatorIndex) (entry : ValidatorLiveness) :\n    entry ∈ livenessOf observed epoch indices ↔\n      entry.index ∈ indices ∧\n        entry.isLive = observed.contains (epoch, entry.index) := by\n  constructor\n  · intro h\n    simp only [livenessOf, List.mem_map] at h\n    obtain ⟨index, hindex, rfl⟩ := h\n    exact ⟨hindex, rfl⟩\n  · rintro ⟨hindex, hlive⟩\n    simp only [livenessOf, List.mem_map]\n    exact ⟨entry.index, hindex, by cases entry; simp_all⟩\n\nend Contribution\n",
+  "theorem": "Contribution.liveness_exact",
+  "dependencies": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact law of EthLib Beacon API validator liveness (livenessOf)",
+  "claim": "For EthLib at the pinned revision, the Beacon API validator-liveness answer livenessOf is characterized exactly: an entry belongs to livenessOf observed epoch indices if and only if its index was requested and its isLive flag equals whether the observed (epoch, index) pairs contain the queried epoch paired with that index. No unrequested index can appear, every requested index appears with the exact observed-live flag, and a validator is reported live exactly when it was observed live in that epoch.",
+  "novelty": "The pinned EthLib Proofs tree contains no theorem about livenessOf or ValidatorLiveness (they occur only in their definition module and one export module). This bundle proves the full exact characterization of the Beacon API liveness answer construction, which is not stated in the library proofs and was not found in open or merged track pull requests or credited records.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/BeaconApi/Liveness.lean livenessOf",
+      "relationship": "Defines the liveness answer at the pinned revision. The present result is the exact law over that definition."
+    }
+  ],
+  "research_direction": "EthLib Beacon API validator liveness endpoint formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/BeaconApi/Liveness.lean",
+        "title": "EthLib Beacon API validator liveness",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines ValidatorLiveness and livenessOf at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-13 across 1214 track pull request titles (485 open, 521 merged), same-family pull request bodies (BeaconApi/liveness families), 466 credited research records, and the pinned EthLib tree: livenessOf and ValidatorLiveness occur only in their definition module and one export module, with no occurrence in any EthLib Proofs module; no exact law was found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/beacon-liveness-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/beacon-liveness-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact Beacon API validator-liveness law over the pinned EthLib definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "This characterizes only the liveness answer construction. It does not prove how a node observes liveness, the endpoint envelope or error response, nor any consensus-layer consequence of a validator being live."
+}
