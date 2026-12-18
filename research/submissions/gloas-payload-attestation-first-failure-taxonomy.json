@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact first-failure taxonomy for Gloas payload-attestation gossip validation (validatePayloadAttestationMessage)",
+  "claim": "Over pinned ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, theorem Contribution.validatePayloadAttestationMessage_firstFailure_exact gives the exact first-failure taxonomy of EIP-7732 payload-attestation gossip validation, with no bundle-defined name in its statement and no dependencies. Once the clock, block lookup, held-state lookup, head state, validator lookup, committee and signature subcalls are computed, each of the ten outcomes holds if and only if every earlier check passes and its own check is the first to fail, in order: reject a pre-Gloas slot, ignore an already-seen vote of the member at the slot, ignore a vote outside its slot, ignore a vote on an unseen block, reject a vote on a block without a held state, ignore a vote whose block is at another slot, reject a validator index outside the head state, reject a validator outside the payload timeliness committee, reject an invalid signature, and accept exactly when no earlier check fires. Four companion theorems pin the error passthrough of the clock, head-state, committee accessor and signature subcalls: each error is returned unchanged (committee errors as fork-choice accessor errors) once the earlier checks pass, never converted into an ignore or a reject.",
+  "novelty": "Anti-duplicate search on 2026-12-14: all 1418 track pull request titles (open and merged) contain no validatePayloadAttestationMessage or PayloadAttestationMessage; bodies of the 507 open pull requests contain neither name, and the same-family open pull requests are #1227 (processPayloadAttestation state transition, a different function), #1265 (PTC window step) and #1325 (timeliness timing), none of which characterizes gossip validation outcomes. The only pull request naming the function is merged #548, the PQ BLS-freeness result, a different law. Credited records on the research branch name the function only in that same BLS-freeness record. In the pinned EthLib Proofs tree, Proofs/Gossip/Payload.lean has only the seen/record lemmas and eq, ignored and eq_accept characterizations that all assume the block is known, its state held and the validator found; no exact per-reason taxonomy covering the unseen-block, failed-block and out-of-range outcomes, and no error-passthrough law, was found.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Gossip/Payload.lean validatePayloadAttestationMessage",
+      "relationship": "Defines the Gloas payload-attestation gossip validation chain. The present result is the exact first-failure taxonomy of its ten outcomes plus subcall-error passthrough over that definition."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Proofs/Gossip/Payload.lean validatePayloadAttestationMessage_eq_accept",
+      "relationship": "Characterizes acceptance, and ignored outcomes in aggregate, only once the block is known, its state held and the validator found. It does not characterize the unseen-block, failed-block or out-of-range outcomes, each reason separately, the check order, or error passthrough, all of which are proved here."
+    }
+  ],
+  "research_direction": "Gloas (EIP-7732) payload timeliness committee gossip validation formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/Payload.lean",
+        "title": "EthLib payload-attestation gossip validation",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines validatePayloadAttestationMessage and its check chain at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-14 across 1418 track pull request titles (no hit), 507 open pull request bodies (no hit; same-family #1227/#1265/#1325 are different functions and laws), credited research records (only the #548 BLS-freeness record names the function), and the pinned EthLib Proofs tree (only seen/record/eq/ignored/eq_accept under known-block, held-state and found-validator assumptions): no exact first-failure taxonomy or error-passthrough law for validatePayloadAttestationMessage was found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gloas-payload-attestation-first-failure-taxonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gloas-payload-attestation-first-failure-taxonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact first-failure taxonomy and subcall-error passthrough for EthLib validatePayloadAttestationMessage over the pinned definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "The taxonomy is stated once the subcall results (current-slot clock, block and held-state lookups, head state, validator lookup, committee, signature validity) are computed, in the style of the library's own eq_accept lemma; it does not prove those subcalls correct against the EIP-7732 specification, nor how accepted votes move fork-choice payload status downstream."
+}
