@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact first-failure taxonomy for Gloas proposer-preferences gossip validation (validateProposerPreferences)",
+  "claim": "For EthLib at the pinned revision, validateProposerPreferences (the Gloas/EIP-7732 proposer-preferences gossip check that gates builder bids) has an exact first-failure taxonomy once its subcalls are computed: already-seen preferences for the proposal slot and dependent root are ignored first, then a pre-Gloas proposal epoch, a proposal slot that has already started, and a lookahead start still in the future are ignored; an unseen dependent block and a dependent block whose state is not held are ignored; a dependent block after the shuffling dependent slot is rejected; a dependent root that is not a possible dependent block is ignored; a validator who is not the proposer of the slot in the dependent state's lookahead is rejected, as is an invalid proposer-preferences signature; and preferences are accepted exactly when no earlier check fires. Each of the eleven outcomes holds if and only if every earlier check passes and its own check is the first to fail.",
+  "novelty": "Anti-duplicate search 2026-12-13: 1299 track PRs have zero title hits for ProposerPreferences/proposer preferences; the only PR body naming validateProposerPreferences is merged #548, which proves BLS-freeness (equal outcomes under equal leanXMSS checks from PQ) and states no outcome taxonomy. Credited research records on the research branch contain no proposer-preferences artifact (only proposer-selection-exact and pq-ptc-ghost-proposer-joint-range, different functions). The pinned EthLib Proofs file EthLib/Consensus/Proofs/Gossip/ProposerPreferences.lean proves only validateProposerPreferences_of_seen, the record-then-ignore lemma, validateProposerPreferences_eq_accept (the accept condition alone), and a lookaheadProposer membership lemma; no ignore/reject outcome is characterized and no subcall-error passthrough is stated. This bundle characterizes every outcome exactly and in order, which the accept-only lemma cannot recover (it does not distinguish which check fired, nor ignore from reject).",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Gossip/ProposerPreferences.lean validateProposerPreferences",
+      "relationship": "Defines the Gloas proposer-preferences gossip validation chain. The present result is the exact first-failure taxonomy of its eleven outcomes plus subcall-error passthrough over that definition."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Consensus/Proofs/Gossip/ProposerPreferences.lean validateProposerPreferences_eq_accept",
+      "relationship": "Characterizes acceptance only, given the dependent block and state held. It does not characterize any ignore/reject outcome, the unseen/unheld dependent cases, the check order, or error passthrough, all of which are proved here."
+    }
+  ],
+  "research_direction": "Gloas (EIP-7732) proposer-preferences gossip validation and builder-bid gating formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Gossip/ProposerPreferences.lean",
+        "title": "EthLib proposer-preferences gossip validation",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines validateProposerPreferences and its check chain at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-13 across 1299 track pull request titles, bodies naming validateProposerPreferences/ProposerPreferences (only merged #548, BLS-freeness, a different law), credited research records on the research branch (no proposer-preferences artifact), and the pinned EthLib Proofs tree (Proofs/Gossip/ProposerPreferences.lean has only the seen/record/accept/membership lemmas): no exact first-failure taxonomy or error-passthrough law for validateProposerPreferences was found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gloas-proposer-preferences-first-failure-taxonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gloas-proposer-preferences-first-failure-taxonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact first-failure taxonomy for EthLib validateProposerPreferences over the pinned definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "The taxonomy is stated once the subcall results (clock, lookahead start, dependent slot, possible-root, advanced state, lookahead proposer, signature validity) are computed, in the style of the library's own eq_accept lemma; it does not prove those subcalls correct against the consensus specification, nor how accepted preferences constrain builder bids downstream."
+}
