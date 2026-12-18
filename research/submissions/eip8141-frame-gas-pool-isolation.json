@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact pool-isolation law for the EIP-8141 frame gas meter (FrameGasMeter)",
+  "claim": "For EthLib at the pinned revision, the EIP-8141 FrameGasMeter state-gas pool is an isolated budget: chargeState succeeds exactly when the pool covers the amount and deducts exactly that amount from the pool alone, failing with outOfGas exactly when the pool is short however much execution gas the frame holds; execution-gas charge is the mirror image and never touches the pool however large it is. Refills return exactly to the pool, immediate charge/refill pairs cancel exactly, start/drain/credit/absorb/commit/rollback/exhaust have exact closed forms (absorb returns the child's pool whole whether it succeeded or not, commit rebases rollback to the current pool, rollback/exhaust restore the baseline pool), and net state gas used moves by exactly the charged or refilled amount and is unchanged by execution-gas charges.",
+  "novelty": "Anti-duplicate search 2026-12-13: 1277 track PRs (518 open, 543 merged) have zero title hits for FrameGasMeter/chargeState/frame gas pool and zero body hits for chargeState; the 13 bodies naming FrameGasMeter use it as the honest meter for opcode/claim results, and open CALL-level pool-conservation PRs (#792, #794, #1193) do not state the meter-level lifecycle. Credited frame-gas records (ethlib5604-frame-gas-invariants, frame-gas-append-additivity, frame-gas-single-use-nonce) characterize intrinsic gas, not the meter pool; no credited artifact states chargeState/refill/absorb/commit/rollback pool laws. The pinned EthLib Proofs tree has no FrameGasMeter theorem (checked Proofs/Evm/Machine/Frame, Proofs/Transactions/FrameGasBound, StateGas, Refund, Settlement: zero mentions). Unlike the EIP-8037 reservoir, which spills state charges into execution gas, the frame pool never cross-subsidizes in either direction; this bundle is the exact characterization of that Hegota design invariant.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Execution/Evm/Machine/FrameGas.lean FrameGasMeter and its GasMeter instance",
+      "relationship": "Defines the frame meter, chargeState, and the GasMeter instance (refill, drain, credit, absorb, commit, rollback, exhaust, stateGasUsed). The present result is the exact pool-isolation and lifecycle law over those definitions; the file's LawfulGasMeter instance proves only gasHeld bounds, not pool exactness."
+    }
+  ],
+  "research_direction": "EIP-8141 frame gas pool isolation and state-gas accounting formalization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Execution/Evm/Machine/FrameGas.lean",
+        "title": "EthLib frame gas meter",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines FrameGasMeter and its GasMeter instance at the pinned revision.",
+        "priority_evidence": "Pinned EthLib revision 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c named in the track policy."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-13 across 1277 track pull request titles and same-family bodies, credited research records (487 submissions; frame-gas artifacts read in full), and the pinned EthLib Proofs tree: no exact FrameGasMeter pool-isolation or lifecycle law was found. Sibling candidates were rejected in the same sweep: setOwner/eraseOwner exact laws already occur as private theorems in credited eip8141-sstore-live-owner-invariant, and StateGasMeter laws are already in EthLib Proofs/Evm/Gas/StateGas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/eip8141-frame-gas-pool-isolation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/eip8141-frame-gas-pool-isolation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact FrameGasMeter pool-isolation law over the pinned EthLib definitions, with anti-duplicate search across track pull requests, credited records, and the pinned EthLib Proofs tree."
+  },
+  "limitations": "This characterizes the frame gas meter itself. It does not prove how execution drives the meter through calls, how pools are sized at frame entry, or settlement of the resulting state gas used."
+}
